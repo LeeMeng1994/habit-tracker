@@ -1,0 +1,283 @@
+/* 首页样式 */
+.page {
+  padding: 0 28rpx 160rpx;
+}
+
+/* 顶部 */
+.header {
+  padding: 32rpx 0 20rpx;
+}
+.greeting {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 6rpx;
+}
+.date-str {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* 今日进度 */
+.today-summary {
+  margin-bottom: 30rpx;
+}
+.summary-title {
+  font-size: 26rpx;
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+}
+.summary-circle {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+.summary-num {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #10b981;
+  line-height: 1;
+}
+.summary-total {
+  font-size: 32rpx;
+  color: #9ca3af;
+}
+.summary-bar-wrap {
+  flex: 1;
+}
+.summary-bar {
+  height: 14rpx;
+  background: #e5e7eb;
+  border-radius: 7rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+.summary-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 7rpx;
+  transition: width 0.6s ease;
+}
+.summary-tip {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+/* 习惯列表标题 */
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 16rpx;
+  margin-top: 8rpx;
+}
+
+/* 空状态 */
+.empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+  gap: 16rpx;
+}
+.empty-icon {
+  font-size: 80rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+  margin-bottom: 20rpx;
+}
+
+/* 习惯卡片 */
+.habit-card {
+  margin-bottom: 16rpx;
+}
+.habit-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.habit-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+.habit-check-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 3rpx solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.habit-check-btn.checked {
+  background: #10b981;
+  border-color: #10b981;
+}
+.check-icon {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+  animation: pop 0.4s ease-out;
+}
+.habit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.habit-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+.habit-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.freq-tag {
+  font-size: 22rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+}
+.freq-daily { background: #d1fae5; color: #059669; }
+.freq-weekly { background: #ede9fe; color: #7c3aed; }
+.streak-tip {
+  font-size: 22rpx;
+  color: #f59e0b;
+}
+.habit-right {
+  flex-shrink: 0;
+}
+.week-progress {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #10b981;
+}
+
+/* 快速添加 */
+.quick-add {
+  margin-bottom: 20rpx;
+}
+.qa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.qa-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #374151;
+}
+.qa-tip {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.preset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.preset-tag {
+  padding: 10rpx 20rpx;
+  background: #f3f4f6;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+.preset-tag.selected {
+  background: #d1fae5;
+  color: #059669;
+  border-color: #10b981;
+  font-weight: bold;
+}
+
+.qa-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1px solid #f3f4f6;
+}
+.qa-count {
+  font-size: 26rpx;
+  color: #10b981;
+  font-weight: 600;
+}
+.qa-btn {
+  padding: 16rpx 40rpx !important;
+  font-size: 28rpx !important;
+}
+
+/* 批量创建成功 */
+.quick-done {
+  margin-bottom: 20rpx;
+  text-align: center;
+  padding: 40rpx 32rpx;
+}
+.done-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.done-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1f2937;
+  display: block;
+  margin-bottom: 24rpx;
+}
+.done-btns {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+/* 删除确认浮层 */
+.del-confirm {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.del-box {
+  width: 560rpx;
+  text-align: center;
+}
+.del-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 12rpx;
+}
+.del-name {
+  display: block;
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 28rpx;
+}
+.del-btns {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}

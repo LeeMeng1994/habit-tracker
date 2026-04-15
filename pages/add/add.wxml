@@ -1,0 +1,82 @@
+<view class="page">
+  <view class="form card">
+    <!-- 习惯名称（手动输入优先） -->
+    <view class="field">
+      <text class="field-label">习惯名称</text>
+      <input
+        class="field-input"
+        placeholder="手动输入，或从下方快速选择"
+        placeholder-class="field-placeholder"
+        value="{{name}}"
+        bindinput="onNameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 打卡类型 -->
+    <view class="field">
+      <text class="field-label">打卡频率</text>
+      <view class="freq-options">
+        <view
+          class="freq-option {{frequency === 'daily' ? 'active' : ''}}"
+          bindtap="selectFreq"
+          data-freq="daily"
+        >
+          <text class="opt-icon">📅</text>
+          <text class="opt-title">每天打卡</text>
+          <text class="opt-desc">每天都要完成一次</text>
+        </view>
+        <view
+          class="freq-option {{frequency === 'weekly' ? 'active' : ''}}"
+          bindtap="selectFreq"
+          data-freq="weekly"
+        >
+          <text class="opt-icon">🎯</text>
+          <text class="opt-title">每周目标</text>
+          <text class="opt-desc">每周完成N次即可</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每周目标次数（仅 weekly 模式显示） -->
+    <view class="field target-field" wx:if="{{frequency === 'weekly'}}">
+      <text class="field-label">每周目标次数</text>
+      <view class="target-picker">
+        <view class="target-btn" bindtap="adjustTarget" data-delta="-1">−</view>
+        <text class="target-num">{{targetPerWeek}}</text>
+        <view class="target-btn" bindtap="adjustTarget" data-delta="1">+</view>
+        <text class="target-unit">次/周</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 快速添加预设（多选模式） -->
+    <view class="field">
+      <text class="field-label">快速选择（可多选）</text>
+      <view class="preset-tags">
+        <view
+          wx:for="{{presetList}}"
+          wx:key="index"
+          class="preset-tag {{item.selected ? 'selected' : ''}}"
+          bindtap="togglePreset"
+          data-index="{{index}}"
+        >{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-btn">
+    <view class="bottom-tip" wx:if="{{selectedPresets.length > 0}}">
+      已选 {{selectedPresets.length}} 个，将全部创建
+    </view>
+    <button
+      class="btn btn-primary"
+      bindtap="saveHabit"
+      disabled="{{!canSave}}"
+    >创建{{selectedPresets.length > 0 ? '全部' : ''}}习惯</button>
+  </view>
+</view>

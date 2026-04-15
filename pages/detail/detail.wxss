@@ -1,0 +1,149 @@
+/* 统计页样式 */
+.page {
+  padding: 28rpx 28rpx 160rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 月份导航 */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+}
+.month-btn {
+  font-size: 44rpx;
+  color: #10b981;
+  padding: 0 16rpx;
+}
+.month-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+/* 习惯选择器 */
+.habit-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.habit-pill {
+  padding: 10rpx 24rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.habit-pill.active {
+  background: #10b981;
+  color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.3);
+}
+
+/* 日历 */
+.calendar {
+  padding: 24rpx 28rpx;
+}
+.cal-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 12rpx;
+}
+.cal-weekday {
+  text-align: center;
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 600;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4rpx;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #374151;
+  border-radius: 50%;
+  position: relative;
+}
+.cal-day.empty {
+  background: transparent;
+}
+.cal-day.checked {
+  background: #10b981;
+  color: #fff;
+}
+.cal-day.today {
+  box-shadow: 0 0 0 3rpx #10b981;
+  color: #10b981;
+  font-weight: bold;
+}
+.cal-day.today.checked {
+  color: #fff;
+  box-shadow: none;
+}
+.cal-dot {
+  position: absolute;
+  bottom: 6rpx;
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* 统计数据 */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+.stat-card {
+  text-align: center;
+  padding: 20rpx 8rpx;
+}
+.stat-num {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #10b981;
+  margin-bottom: 6rpx;
+}
+.stat-label {
+  display: block;
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+/* 全局统计 */
+.global-stats {
+  padding: 24rpx 32rpx;
+}
+.gstat-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #374151;
+  margin-bottom: 16rpx;
+}
+.gstat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+.gstat-item {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+.gstat-val {
+  color: #10b981;
+  font-weight: bold;
+}

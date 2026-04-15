@@ -1,0 +1,106 @@
+<view class="page">
+  <!-- 顶部欢迎语 -->
+  <view class="header">
+    <text class="greeting">{{greeting}}</text>
+    <text class="date-str">{{dateStr}}</text>
+  </view>
+
+  <!-- 今日进度 -->
+  <view class="today-summary card">
+    <text class="summary-title">今日打卡</text>
+    <view class="summary-row">
+      <view class="summary-circle">
+        <text class="summary-num">{{doneCount}}</text>
+        <text class="summary-total">/{{totalCount}}</text>
+      </view>
+      <view class="summary-bar-wrap">
+        <view class="summary-bar">
+          <view class="summary-bar-fill" style="width: {{progressPercent}}%"></view>
+        </view>
+        <text class="summary-tip">{{doneCount === totalCount && totalCount > 0 ? '🎉 全部完成！' : '继续加油！'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速添加区域 -->
+  <view class="quick-add card" wx:if="{{!showQuickDone}}">
+    <view class="qa-header">
+      <text class="qa-title">⚡ 快速添加习惯</text>
+      <text class="qa-tip">选择后一键创建（可多选）</text>
+    </view>
+    <view class="preset-tags">
+      <view
+        wx:for="{{presetList}}"
+        wx:key="index"
+        class="preset-tag {{item.selected ? 'selected' : ''}}"
+        bindtap="togglePreset"
+        data-index="{{index}}"
+      >{{item.name}}</view>
+    </view>
+    <view class="qa-actions" wx:if="{{selectedPresets.length > 0}}">
+      <text class="qa-count">已选 {{selectedPresets.length}} 个</text>
+      <button class="btn btn-primary qa-btn" bindtap="batchCreate">创建所选习惯</button>
+    </view>
+  </view>
+
+  <!-- 批量创建成功提示 -->
+  <view class="quick-done card anim-fade-in" wx:if="{{showQuickDone}}">
+    <text class="done-icon">🎉</text>
+    <text class="done-text">已创建 {{lastCreatedCount}} 个习惯！</text>
+    <view class="done-btns">
+      <button class="btn btn-secondary" bindtap="addMore">继续添加</button>
+      <button class="btn btn-primary" bindtap="goCheck">去打卡</button>
+    </view>
+  </view>
+
+  <!-- 习惯列表 -->
+  <view class="habit-list">
+    <view class="section-title">我的习惯</view>
+
+    <view wx:if="{{habits.length === 0 && !showQuickDone}}" class="empty-tip">
+      <text class="empty-icon">🌱</text>
+      <text class="empty-text">还没有习惯，从上方快速添加开始吧</text>
+    </view>
+
+    <view
+      wx:for="{{habits}}"
+      wx:key="id"
+      class="habit-card card anim-fade-in {{item.frequency === 'daily' ? 'habit-daily' : 'habit-weekly'}}"
+      style="animation-delay: {{index * 0.05}}s"
+      bindlongpress="onLongPress"
+      data-item="{{item}}"
+    >
+      <view class="habit-main" catchtap="goDetail" data-id="{{item.id}}">
+        <view class="habit-left">
+          <view class="habit-check-btn {{item.checkedToday ? 'checked' : ''}}" catchtap="doCheckin" data-id="{{item.id}}" data-index="{{index}}">
+            <text wx:if="{{item.checkedToday}}" class="check-icon">✓</text>
+          </view>
+          <view class="habit-info">
+            <text class="habit-name">{{item.name}}</text>
+            <text class="habit-meta">
+              <text class="freq-tag {{item.frequency === 'daily' ? 'freq-daily' : 'freq-weekly'}}">
+                {{item.frequency === 'daily' ? '每天' : '每周' + item.targetPerWeek + '次'}}
+              </text>
+              <text class="streak-tip">🔥 {{item.streak}}天连续</text>
+            </text>
+          </view>
+        </view>
+        <view class="habit-right">
+          <text class="week-progress">{{item.weekDone}}/{{item.targetPerWeek}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认浮层 -->
+  <view class="del-confirm" wx:if="{{delTarget}}" bindtap="cancelDelete">
+    <view class="del-box card" catchtap="">
+      <text class="del-title">确认删除</text>
+      <text class="del-name">{{delTarget.name}}</text>
+      <view class="del-btns">
+        <button class="btn btn-secondary" bindtap="cancelDelete">取消</button>
+        <button class="btn btn-danger" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

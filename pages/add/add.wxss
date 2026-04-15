@@ -1,0 +1,155 @@
+/* 添加页样式 */
+.page {
+  padding: 28rpx 28rpx 200rpx;
+}
+
+.form {
+  padding: 0;
+}
+
+/* 字段 */
+.field {
+  padding: 28rpx 0;
+}
+.field-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 16rpx;
+}
+.field-input {
+  font-size: 32rpx;
+  color: #1f2937;
+  padding: 16rpx 0;
+  border-bottom: 1px solid #e5e7eb;
+  background: transparent;
+}
+.field-placeholder {
+  color: #9ca3af;
+  font-size: 30rpx;
+}
+
+.divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 0;
+}
+
+/* 频率选择 */
+.freq-options {
+  display: flex;
+  gap: 20rpx;
+}
+.freq-option {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  transition: all 0.2s;
+}
+.freq-option.active {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+.opt-icon {
+  font-size: 40rpx;
+}
+.opt-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+.opt-desc {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+.freq-option.active .opt-desc {
+  color: #059669;
+}
+
+/* 每周目标 */
+.target-field {
+  padding-top: 24rpx;
+}
+.target-picker {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 16rpx 0;
+}
+.target-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #374151;
+  font-weight: bold;
+}
+.target-num {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #10b981;
+  min-width: 60rpx;
+  text-align: center;
+}
+.target-unit {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* 预设标签 */
+.presets {
+  padding: 24rpx 0;
+}
+.presets-title {
+  display: block;
+  font-size: 26rpx;
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}
+.preset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.preset-tag {
+  padding: 10rpx 20rpx;
+  background: #f3f4f6;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  border: 2rpx solid transparent;
+  transition: all 0.15s ease;
+}
+.preset-tag:active {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.preset-tag.selected {
+  background: #d1fae5;
+  color: #059669;
+  border: 2rpx solid #10b981;
+  font-weight: bold;
+}
+.bottom-btn {
+  position: fixed;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  left: 28rpx;
+  right: 28rpx;
+}
+.bottom-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #10b981;
+  margin-bottom: 10rpx;
+}

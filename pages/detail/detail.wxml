@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 月份切换 -->
+  <view class="month-nav card">
+    <view class="month-btn" bindtap="prevMonth">‹</view>
+    <text class="month-label">{{monthLabel}}</text>
+    <view class="month-btn" bindtap="nextMonth">›</view>
+  </view>
+
+  <!-- 习惯选择器 -->
+  <view class="habit-selector">
+    <view
+      wx:for="{{habits}}"
+      wx:key="id"
+      class="habit-pill {{selectedId == item.id ? 'active' : ''}}"
+      bindtap="selectHabit"
+      data-id="{{item.id}}"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="calendar card">
+    <view class="cal-header">
+      <text wx:for="{{weekdays}}" wx:key="index" class="cal-weekday">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <!-- 空白填充 -->
+      <view wx:for="{{blankDays}}" wx:key="index" class="cal-day empty"></view>
+      <!-- 日期格子 -->
+      <view
+        wx:for="{{days}}"
+        wx:key="date"
+        class="cal-day {{item.hasCheckin ? 'checked' : ''}} {{item.isToday ? 'today' : ''}}"
+      >
+        <text>{{item.day}}</text>
+        <view class="cal-dot" wx:if="{{item.hasCheckin}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-row">
+    <view class="stat-card card">
+      <text class="stat-num">{{currentStats.totalDays}}</text>
+      <text class="stat-label">累计打卡</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-num">{{currentStats.streak}}</text>
+      <text class="stat-label">连续天数</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-num">{{currentStats.monthDays}}</text>
+      <text class="stat-label">本月打卡</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-num">{{currentStats.rate}}%</text>
+      <text class="stat-label">完成率</text>
+    </view>
+  </view>
+
+  <!-- 全局统计 -->
+  <view class="global-stats card">
+    <text class="gstat-title">📊 全站统计</text>
+    <view class="gstat-row">
+      <text class="gstat-item">总习惯数：<text class="gstat-val">{{allStats.totalHabits}}</text></text>
+      <text class="gstat-item">总打卡数：<text class="gstat-val">{{allStats.totalCheckins}}</text></text>
+    </view>
+    <view class="gstat-row">
+      <text class="gstat-item">最长连续：<text class="gstat-val">{{allStats.bestStreak}}</text> 天</text>
+      <text class="gstat-item">本月打卡：<text class="gstat-val">{{allStats.thisMonth}}</text> 次</text>
+    </view>
+  </view>
+</view>
