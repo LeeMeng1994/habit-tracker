@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 今日日期 -->
+  <view class="header">
+    <text class="date-title">{{today}}</text>
+    <text class="subtitle">坚持打卡，养成好习惯</text>
+  </view>
+
+  <!-- 本周打卡情况 -->
+  <view class="week-calendar">
+    <view class="week-day" wx:for="{{currentWeek}}" wx:key="fullDate">
+      <text class="day-label">{{item.day}}</text>
+      <view class="day-circle {{item.isToday ? 'today' : ''}}">
+        <text>{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 习惯列表 -->
+  <view class="habits-section">
+    <view class="section-title">
+      <text>今日习惯</text>
+      <text class="habit-count">{{habits.length}} 个习惯</text>
+    </view>
+
+    <view class="habit-list">
+      <view class="habit-card {{item.checked ? 'checked' : ''}}" 
+            wx:for="{{habits}}" 
+            wx:key="id"
+            bindtap="toggleCheckIn"
+            data-id="{{item.id}}">
+        
+        <view class="habit-icon">{{item.icon || '✓'}}</view>
+        
+        <view class="habit-info">
+          <text class="habit-name">{{item.name}}</text>
+          <view class="habit-meta">
+            <text class="streak" wx:if="{{item.streak > 0}}">
+              🔥 连续 {{item.streak}} 天
+            </text>
+            <text class="week-progress">
+              本周 {{item.weekStats.completed}}/{{item.weekStats.total}}
+            </text>
+          </view>
+        </view>
+
+        <view class="check-btn {{item.checked ? 'checked' : ''}}">
+          <text wx:if="{{item.checked}}">✓</text>
+          <text wx:else>+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{habits.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">还没有习惯，去添加一个吧</text>
+      <button class="btn-primary" bindtap="goToHabits">添加习惯</button>
+    </view>
+  </view>
+
+  <!-- 成就弹窗 -->
+  <view class="modal {{showAchievementModal ? 'show' : ''}}" bindtap="closeAchievementModal">
+    <view class="modal-content achievement-modal" catchtap="preventClose">
+      <view class="achievement-header">
+        <text class="achievement-title">🎉 解锁新成就</text>
+        <text class="close-btn" bindtap="closeAchievementModal">×</text>
+      </view>
+      
+      <view class="achievement-list">
+        <view class="achievement-item" wx:for="{{newAchievements}}" wx:key="id">
+          <text class="achievement-icon">{{item.icon}}</text>
+          <view class="achievement-info">
+            <text class="achievement-name">{{item.name}}</text>
+            <text class="achievement-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <button class="btn-primary" bindtap="closeAchievementModal">太棒了！</button>
+    </view>
+  </view>
+</view>

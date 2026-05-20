@@ -1,0 +1,106 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">我的习惯</text>
+    <text class="subtitle">管理你的习惯清单</text>
+  </view>
+
+  <!-- 习惯列表 -->
+  <view class="habit-list">
+    <view class="habit-item" wx:for="{{habits}}" wx:key="id">
+      <view class="habit-content" bindtap="showEditModal" data-id="{{item.id}}">
+        <view class="habit-icon">{{item.icon || '✓'}}</view>
+        <view class="habit-info">
+          <text class="habit-name">{{item.name}}</text>
+          <view class="habit-stats">
+            <text class="stat">🔥 {{item.streak}} 天</text>
+            <text class="stat">总计 {{item.totalCheckIns}} 次</text>
+          </view>
+        </view>
+      </view>
+      <view class="habit-actions">
+        <view class="action-btn reminder-btn {{item.reminder && item.reminder.enabled ? 'active' : ''}}" 
+              bindtap="showReminderModal" 
+              data-id="{{item.id}}">
+          <text>⏰</text>
+        </view>
+        <view class="action-btn delete-btn" bindtap="deleteHabit" data-id="{{item.id}}">
+          <text>🗑️</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{habits.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">还没有习惯，添加一个开始打卡吧</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="showAddModal">
+    <text class="add-icon">+</text>
+    <text>添加习惯</text>
+  </view>
+
+  <!-- 添加/编辑弹窗 -->
+  <view class="modal {{showAddModal ? 'show' : ''}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-header">
+        <text>{{editingHabit ? '编辑习惯' : '添加习惯'}}</text>
+        <text class="close-btn" bindtap="closeModal">×</text>
+      </view>
+
+      <view class="form-group">
+        <text class="label">习惯名称</text>
+        <input type="text" 
+               placeholder="例如：早起、阅读、运动..." 
+               value="{{newHabitName}}"
+               bindinput="onNameInput"/>
+      </view>
+
+      <view class="form-group">
+        <text class="label">选择图标</text>
+        <view class="icon-grid">
+          <view class="icon-item {{newHabitIcon === item ? 'selected' : ''}}" 
+                wx:for="{{icons}}" 
+                wx:key="*this"
+                bindtap="selectIcon"
+                data-icon="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <button class="btn-save" bindtap="saveHabit">
+        {{editingHabit ? '保存修改' : '添加习惯'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 提醒设置弹窗 -->
+  <view class="modal {{showReminderModal ? 'show' : ''}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-header">
+        <text>打卡提醒</text>
+        <text class="close-btn" bindtap="closeModal">×</text>
+      </view>
+
+      <view class="form-group">
+        <view class="switch-row">
+          <text class="label">开启提醒</text>
+          <switch checked="{{reminderEnabled}}" bindchange="toggleReminder"/>
+        </view>
+      </view>
+
+      <view class="form-group" wx:if="{{reminderEnabled}}">
+        <text class="label">提醒时间</text>
+        <picker mode="time" value="{{reminderTime}}" bindchange="onTimeChange">
+          <view class="time-picker">{{reminderTime}}</view>
+        </picker>
+      </view>
+
+      <button class="btn-save" bindtap="saveReminder">保存设置</button>
+    </view>
+  </view>
+</view>
